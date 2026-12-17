@@ -1,0 +1,41 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "dev:fly": "vite --host --mode fly",
+    "preview:fly": "vite preview --mode fly",
+    "build:fly": "tsc && vite build --mode fly",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:sample": "node scripts/test-gwansang-palm.mjs",
+    "cleanup:preview": "node -e \"const fs=require('fs'); const p='cleanup-targets.txt'; if(!fs.existsSync(p)) process.exit(0); const list=fs.readFileSync(p,'utf8').split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean); console.log('삭제 대상:', list);\"",
+    "cleanup:delete": "node -e \"const fs=require('fs'); const p='cleanup-targets.txt'; if(!fs.existsSync(p)) { console.log('cleanup-targets.txt 없음'); process.exit(0); } const list=fs.readFileSync(p,'utf8').split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean); for (const f of list) { if (fs.existsSync(f)) { fs.rmSync(f, { force: true }); console.log('삭제됨:', f); } else { console.log('없음(건너뜀):', f); } }\"",
+    "cleanup:verify": "npx tsc --noEmit && npx oxlint src tests scripts && npm run build",
+    "cleanup:check": "npm run cleanup:delete && npm run cleanup:verify",
+    "test:watch": "vitest",
+    "cap:init": "cap init \"4SKY 관상\" \"kr.co.4sky.gwansang\" --web-dir dist",
+    "cap:add:android": "cap add android",
+    "cap:sync": "npm run build && cap sync",
+    "cap:open:android": "cap open android"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^2.1.9"
+  }
+}
