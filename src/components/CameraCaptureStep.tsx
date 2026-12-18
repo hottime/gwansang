@@ -48,7 +48,7 @@ export interface CameraCaptureStepProps {
   showTimeoutActions: boolean;
   onManualFallbackAnalyze: () => void | Promise<void>;
   onRetryAutoScan: () => void;
-  onResetDefaults: () => void;
+  onResetDefaults?: () => void;
 }
 
 function getModalityBadge(
@@ -95,7 +95,6 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
   showTimeoutActions,
   onManualFallbackAnalyze,
   onRetryAutoScan,
-  onResetDefaults,
 }) => {
   const isFace = activeModality === 'face';
   const targetDetected = isFace ? activeFaceGuide.detected : palmReadyFrame;
@@ -167,10 +166,10 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
         backgroundColor: '#FFFFFF',
         border: '1px solid #E2E8F0',
         borderRadius: 18,
-        padding: 20,
+        padding: 18,
         display: 'flex',
         flexDirection: 'column',
-        gap: 18,
+        gap: 14,
       }}
     >
       <style>{`
@@ -184,67 +183,14 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
         }
       `}</style>
 
-      {/* 상단 제목 + 작은 초기화 버튼 */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-        }}
-      >
-        <div>
-          <span
-            style={{
-              display: 'inline-block',
-              fontSize: 11.5,
-              fontWeight: 700,
-              color: '#1D4ED8',
-              backgroundColor: '#EFF6FF',
-              padding: '3px 9px',
-              borderRadius: 999,
-            }}
-          >
-            1. 대상 확인 → 2. 카메라 포착 → 3. 특징점 추출
-          </span>
-          <h2
-            style={{
-              margin: '6px 0 0',
-              fontSize: 20,
-              fontWeight: 800,
-              color: '#0F172A',
-            }}
-          >
-            어떤 대상을 먼저 살펴볼까요?
-          </h2>
-        </div>
-
-        <button
-          type="button"
-          onClick={onResetDefaults}
-          style={{
-            padding: '6px 11px',
-            borderRadius: 8,
-            border: '1px solid #CBD5E1',
-            backgroundColor: '#F8FAFC',
-            color: '#475569',
-            fontSize: 12,
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          초기화
-        </button>
-      </div>
-
-      {/* 대상 선택 카드 */}
+      {/* 대상 선택 카드: 좌·우 1줄 고정, 설명 문구 제거 */}
       <div
         role="tablist"
         aria-label="포착 대상 선택"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: 12,
+          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+          gap: 8,
         }}
       >
         <button
@@ -254,35 +200,41 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
           onClick={() => onSelectModality('face')}
           style={{
             textAlign: 'left',
-            padding: '15px 16px',
-            borderRadius: 14,
+            padding: '11px 12px',
+            borderRadius: 12,
             cursor: 'pointer',
             border: isFace ? '2px solid #1D4ED8' : '1px solid #CBD5E1',
             backgroundColor: isFace ? '#EFF6FF' : '#FFFFFF',
             display: 'flex',
-            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-between',
             gap: 6,
+            minWidth: 0,
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <strong style={{ fontSize: 15.5, fontWeight: 800, color: '#0F172A' }}>
-              얼굴 관상
-            </strong>
-            <span
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                padding: '2px 8px',
-                borderRadius: 999,
-                backgroundColor: faceBadge.bg,
-                color: faceBadge.fg,
-              }}
-            >
-              {faceBadge.text}
-            </span>
-          </div>
-          <span style={{ fontSize: 12.5, color: '#334155' }}>
-            정면 얼굴을 확인해 관상 특징점을 추출합니다.
+          <strong
+            style={{
+              fontSize: 14,
+              fontWeight: 800,
+              color: '#0F172A',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            얼굴 관상
+          </strong>
+          <span
+            style={{
+              fontSize: 10.5,
+              fontWeight: 700,
+              padding: '2px 7px',
+              borderRadius: 999,
+              backgroundColor: faceBadge.bg,
+              color: faceBadge.fg,
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            {faceBadge.text}
           </span>
         </button>
 
@@ -293,40 +245,46 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
           onClick={() => onSelectModality('palm')}
           style={{
             textAlign: 'left',
-            padding: '15px 16px',
-            borderRadius: 14,
+            padding: '11px 12px',
+            borderRadius: 12,
             cursor: 'pointer',
             border: !isFace ? '2px solid #1D4ED8' : '1px solid #CBD5E1',
             backgroundColor: !isFace ? '#EFF6FF' : '#FFFFFF',
             display: 'flex',
-            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'space-between',
             gap: 6,
+            minWidth: 0,
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <strong style={{ fontSize: 15.5, fontWeight: 800, color: '#0F172A' }}>
-              손금 보기
-            </strong>
-            <span
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                padding: '2px 8px',
-                borderRadius: 999,
-                backgroundColor: palmBadge.bg,
-                color: palmBadge.fg,
-              }}
-            >
-              {palmBadge.text}
-            </span>
-          </div>
-          <span style={{ fontSize: 12.5, color: '#334155' }}>
-            손바닥 흐름과 주요 손금 특징점을 추출합니다.
+          <strong
+            style={{
+              fontSize: 14,
+              fontWeight: 800,
+              color: '#0F172A',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            손금 보기
+          </strong>
+          <span
+            style={{
+              fontSize: 10.5,
+              fontWeight: 700,
+              padding: '2px 7px',
+              borderRadius: 999,
+              backgroundColor: palmBadge.bg,
+              color: palmBadge.fg,
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            {palmBadge.text}
           </span>
         </button>
       </div>
 
-      {/* [서버 응답 대기 그래픽 패널] 특징점 확정 후 서버 응답 대기 시 시각 안내 */}
+      {/* [서버 응답 대기 그래픽 패널] */}
       {isAnalyzing && (
         <div
           role="status"
@@ -382,7 +340,6 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
             </span>
           </div>
 
-          {/* 3단계 처리 흐름 그래픽 */}
           <div
             style={{
               display: 'grid',
@@ -429,7 +386,6 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
             </div>
           </div>
 
-          {/* 흐르는 스캔 인디케이터 바 */}
           <div
             style={{
               position: 'relative',
@@ -494,7 +450,6 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
             }}
           />
 
-          {/* 카메라 활성 시 특이점 마커 & 가이드 프레임 오버레이 */}
           {isCameraActive && (
             <div
               aria-hidden="true"
@@ -508,7 +463,6 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
                 pointerEvents: 'none',
               }}
             >
-              {/* 상단 상태 칩 */}
               <div
                 style={{
                   position: 'absolute',
@@ -554,7 +508,6 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
                 </span>
               </div>
 
-              {/* 특이점 펄스 마커 */}
               {overlayPoints.map((pt, idx) => (
                 <React.Fragment key={idx}>
                   <span
@@ -689,7 +642,6 @@ export const CameraCaptureStep: React.FC<CameraCaptureStepProps> = ({
               </span>
             </div>
 
-            {/* 안정화 진행 게이지 바 */}
             <div
               style={{
                 height: 7,

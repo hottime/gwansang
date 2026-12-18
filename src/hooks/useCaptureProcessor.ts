@@ -1059,68 +1059,68 @@ export function useCaptureProcessor({
   }, [resetPalmStageBuffers, startCamera]);
 
   const clearCapturedSession = useCallback(
-    (nextCondition: DailyCondition, nextPhaseMessage: string) => {
-      destroyRawFrame();
-      setFeatures({ ...DEFAULT_FEATURES, marks: [], condition: nextCondition });
-      setFaceLandmarks478(null);
-      latestFaceLandmarksRef.current = null;
-      faceStableBufferRef.current = [];
-      faceAutoLockedRef.current = false;
-      palmAutoLockedRef.current = false;
-      setFaceStableCount(0);
-      setFaceStatus('IDLE');
-      setPalmStatus('IDLE');
-      setPalmCaptureData(null);
-      setPalmReading(null);
-      setFaceRawDisposed(false);
-      setPalmRawDisposed(false);
-      setAutoCaptureTimedOut(false);
-      setLastCapturedModality(null);
-      onResetFeedback();
-      setPhaseMessage(nextPhaseMessage);
-      setGuideStatus(INITIAL_FACE_GUIDE);
-      resetPalmStageBuffers(INITIAL_PALM_GUIDE_MESSAGE);
-      setIntegratedReading(null);
-      setServerCharacter(null);
-      setServerReport(null);
-      setAnalysisMeta({
-        llmUsed: false,
-        cacheRefreshed: false,
-        engineLabel: '관상 성향 풀이',
-        landmarkCountSent: 0,
-        derivedTags: [],
-      });
-      setPalmResponseMeta({
-        isFallback: false,
-        isCached: false,
-        moduleName: 'palm-api',
-      });
-    },
-    [destroyRawFrame, onResetFeedback, resetPalmStageBuffers]
-  );
-
-  const handleResetDefaults = useCallback(() => {
-    clearCapturedSession(
-      DEFAULT_FEATURES.condition,
-      '기분을 선택하면 바로 특이점 추출 단계로 넘어갑니다.'
+      (nextCondition: DailyCondition, nextPhaseMessage: string) => {
+        destroyRawFrame();
+        setActiveModality('face');
+        setFeatures({ ...DEFAULT_FEATURES, marks: [], condition: nextCondition });
+        setFaceLandmarks478(null);
+        latestFaceLandmarksRef.current = null;
+        faceStableBufferRef.current = [];
+        faceAutoLockedRef.current = false;
+        palmAutoLockedRef.current = false;
+        setFaceStableCount(0);
+        setFaceStatus('IDLE');
+        setPalmStatus('IDLE');
+        setPalmCaptureData(null);
+        setPalmReading(null);
+        setFaceRawDisposed(false);
+        setPalmRawDisposed(false);
+        setAutoCaptureTimedOut(false);
+        setLastCapturedModality(null);
+        onResetFeedback();
+        setPhaseMessage(nextPhaseMessage);
+        setGuideStatus(INITIAL_FACE_GUIDE);
+        resetPalmStageBuffers(INITIAL_PALM_GUIDE_MESSAGE);
+        setIntegratedReading(null);
+        setServerCharacter(null);
+        setServerReport(null);
+        setAnalysisMeta({
+          llmUsed: false,
+          cacheRefreshed: false,
+          engineLabel: '관상 성향 풀이',
+          landmarkCountSent: 0,
+          derivedTags: [],
+        });
+        setPalmResponseMeta({
+          isFallback: false,
+          isCached: false,
+          moduleName: 'palm-api',
+        });
+      },
+      [destroyRawFrame, onResetFeedback, resetPalmStageBuffers]
     );
-    setCapturePhase('idle');
-  }, [clearCapturedSession]);
 
-  const handleSelectConditionAndStart = useCallback(
-    (nextCondition: DailyCondition) => {
+    const handleResetDefaults = useCallback(() => {
       clearCapturedSession(
-        nextCondition,
-        activeModality === 'face'
-          ? '선택하신 기분 결을 반영해 얼굴 특이점을 추출합니다.'
-          : '선택하신 기분 결을 반영해 손금 특이점을 추출합니다.'
+        DEFAULT_FEATURES.condition,
+        '기분을 선택하면 바로 특이점 추출 단계로 넘어갑니다.'
       );
-      setCapturePhase('detecting_target');
-      onNavigateStep('capture');
-      void startCamera();
-    },
-    [activeModality, clearCapturedSession, onNavigateStep, startCamera]
-  );
+      setCapturePhase('idle');
+    }, [clearCapturedSession]);
+
+    const handleSelectConditionAndStart = useCallback(
+      (nextCondition: DailyCondition) => {
+        clearCapturedSession(
+          nextCondition,
+          '선택하신 기분 결을 반영해 얼굴 특이점을 추출합니다.'
+        );
+        setActiveModality('face');
+        setCapturePhase('detecting_target');
+        onNavigateStep('capture');
+        void startCamera();
+      },
+      [clearCapturedSession, onNavigateStep, startCamera]
+    );
 
   const showTimeoutActions =
     autoCaptureTimedOut ||

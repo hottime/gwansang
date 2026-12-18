@@ -16,7 +16,7 @@
 }
 
 .gp-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--gp-bg-page);
   color: var(--gp-text-main);
   font-family: var(--gp-font);
@@ -50,6 +50,7 @@
   font-weight: 700;
   color: #a5b4fc;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .gp-main {
@@ -140,6 +141,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   font-size: 11px;
   font-weight: 800;
   background-color: #e2e8f0;
@@ -236,12 +238,30 @@
   font-weight: 700;
   background-color: var(--gp-bg-chip);
   color: #64748b;
+  white-space: nowrap;
 }
 
 .gp-status-pill--done {
   background-color: #ecfdf5;
   color: #047857;
   border: 1px solid #a7f3d0;
+}
+
+/* 모든 메뉴 공통: 얇은 1줄 상태 서브바 */
+.gp-status-subbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin: -10px 0 14px;
+  padding: 0 4px;
+}
+
+.gp-status-subbar .gp-status-pill {
+  padding: 3px 9px;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
 }
 
 /* 카드 & 섹션 스택 */
@@ -275,6 +295,65 @@
 
 .gp-card--hero .gp-foundation__lead {
   color: var(--gp-text-muted);
+}
+
+/* 인트로 & 기분 선택 카드 */
+.gp-intro__inner {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gp-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.gp-mood-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--gp-border-control);
+  background-color: var(--gp-bg-card);
+  color: var(--gp-text-main);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.gp-mood-card--selected {
+  border: 2px solid #2563eb;
+  background-color: #eff6ff;
+}
+
+.gp-mood-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gp-text-main);
+}
+
+.gp-mood-card--selected .gp-mood-card__title {
+  color: #1d4ed8;
+}
+
+.gp-mood-card__sub {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--gp-text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* 모던 다크-인디고 기반 풀이 히어로 */
@@ -642,27 +721,10 @@
 }
 
 /* 카메라 & HUD */
-.gp-status-hud {
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background-color: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #78350f;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.6;
+.gp-capture-page {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.gp-status-hud--ready {
-  background-color: #ecfdf5;
-  border-color: #a7f3d0;
-  color: #065f46;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .gp-capture-grid {
@@ -732,20 +794,110 @@
 }
 
 @media (max-width: 640px) {
+  .gp-privacy-banner {
+    padding: 7px 12px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .gp-privacy-banner__inner {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
   .gp-main {
-    padding: 16px 14px 52px;
+    padding: 10px 12px 24px;
+  }
+
+  /* 스테퍼 4개를 1줄로 고정 */
+  .gp-step-nav {
+    padding: 6px 8px;
+    gap: 6px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gp-step-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gp-step-nav__steps {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .gp-step-btn {
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 11px;
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+
+  .gp-step-btn__num {
+    width: 17px;
+    height: 17px;
+    font-size: 10px;
+  }
+
+  .gp-status-subbar {
+    margin: -4px 0 10px;
+    min-height: 24px;
+  }
+
+  .gp-capture-page {
+    gap: 10px;
+  }
+
+  .gp-capture-page [class*='step-flow'],
+  .gp-capture-page [class*='guide-steps'] {
+    display: none;
   }
 
   .gp-card,
   .gp-card--hero,
   .gp-card--foundation,
   .gp-next-cta {
-    padding: 18px 16px;
+    padding: 14px 14px;
     border-radius: 16px;
+    gap: 10px;
   }
 
-  .gp-foundation__title {
-    font-size: 22px;
+  .gp-foundation__title,
+  .gp-intro__title {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .gp-intro__lead {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  /* 기분 3종을 모바일 한 화면에 수납 */
+  .gp-mood-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .gp-mood-card {
+    padding: 11px 13px;
+    gap: 2px;
+    border-radius: 12px;
+  }
+
+  .gp-mood-card__title {
+    font-size: 14px;
+  }
+
+  .gp-mood-card__sub {
+    font-size: 11.5px;
   }
 
   .gp-score-grid {

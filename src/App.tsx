@@ -31,10 +31,10 @@ export type {
 type MenuStep = 'intro' | 'capture' | 'reading' | 'feedback';
 
 const MENU_ITEMS: Array<{ id: MenuStep; label: string }> = [
-  { id: 'intro', label: '소개' },
-  { id: 'capture', label: '영상 포착' },
-  { id: 'reading', label: '상세 풀이' },
-  { id: 'feedback', label: '피드백' },
+  { id: 'intro', label: '시작' },
+  { id: 'capture', label: '영상' },
+  { id: 'reading', label: '풀이' },
+  { id: 'feedback', label: '평가' },
 ];
 
 export function App() {
@@ -54,7 +54,7 @@ export function App() {
     destroyRawFrame,
   } = useFaceCamera();
 
-  // 안전장치: 영상 포착 단계를 벗어나면 카메라 스트림과 원본 프레임을 즉시 파기
+  // 안전장치: 영상 단계를 벗어나면 카메라 스트림과 원본 프레임을 즉시 파기
   useEffect(() => {
     if (menuStep !== 'capture') {
       destroyRawFrame();
@@ -87,6 +87,15 @@ export function App() {
       setMenuStep(nextStep);
     },
     [destroyRawFrame, processor]
+  );
+
+  const handleGoModality = useCallback(
+    (modality: 'face' | 'palm') => {
+      processor.handleSelectModality(modality);
+      setMenuStep('capture');
+      void startCamera();
+    },
+    [processor, startCamera]
   );
 
   const toggleKeyword = (kw: string) => {
@@ -168,28 +177,33 @@ export function App() {
               );
             })}
           </div>
-
-          <div className="gp-step-statuses">
-            <span
-              className={
-                processor.hasFaceResult
-                  ? 'gp-status-pill gp-status-pill--done'
-                  : 'gp-status-pill'
-              }
-            >
-              얼굴 {processor.hasFaceResult ? '완료' : '대기'}
-            </span>
-            <span
-              className={
-                processor.hasPalmResult
-                  ? 'gp-status-pill gp-status-pill--done'
-                  : 'gp-status-pill'
-              }
-            >
-              손금 {processor.hasPalmResult ? '완료' : '대기'}
-            </span>
-          </div>
         </nav>
+
+        {/* 모든 메뉴 공통: 얇은 1줄 상태 서브바 */}
+        <div className="gp-status-subbar" aria-label="포착 상태">
+          <button
+            type="button"
+            onClick={() => handleGoModality('face')}
+            className={
+              processor.hasFaceResult
+                ? 'gp-status-pill gp-status-pill--done'
+                : 'gp-status-pill'
+            }
+          >
+            얼굴 {processor.hasFaceResult ? '완료' : '대기'}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleGoModality('palm')}
+            className={
+              processor.hasPalmResult
+                ? 'gp-status-pill gp-status-pill--done'
+                : 'gp-status-pill'
+            }
+          >
+            손금 {processor.hasPalmResult ? '완료' : '대기'}
+          </button>
+        </div>
 
         {processor.isAnalyzing && (
           <div role="status" className="gp-status-hud gp-status-hud--ready">

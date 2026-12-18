@@ -50,12 +50,20 @@ interface CapturePageProps {
 }
 
 const CAPTURE_PHASE_LABELS: Record<CapturePhase, string> = {
-  idle: '대기 중',
-  detecting_target: '대상 확인 중',
-  target_confirmed: '대상 포착됨',
-  extracting_features: '특징점 추출 중',
+  idle: '대기',
+  detecting_target: '확인 중',
+  target_confirmed: '포착됨',
+  extracting_features: '추출 중',
   ready: '준비 완료',
 };
+
+function sanitizePhaseMessage(message: string): string {
+  const trimmed = message.trim();
+  if (!trimmed || trimmed.startsWith('기분을 선택하면')) {
+    return '';
+  }
+  return trimmed;
+}
 
 export function CapturePage({
   capturePhase,
@@ -101,16 +109,10 @@ export function CapturePage({
     }
   }, [isCameraActive, isAnalyzing, cameraError, onStartCamera]);
 
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div className="gp-status-hud" role="status">
-        <strong>
-          {activeModality === 'face' ? '얼굴 특이점 자동 포착' : '손금 특이점 자동 포착'} ·{' '}
-          {CAPTURE_PHASE_LABELS[capturePhase]}
-        </strong>
-        <span>{phaseMessage}</span>
-      </div>
+  const cleanPhaseMessage = sanitizePhaseMessage(phaseMessage);
 
+  return (
+    <div className="gp-capture-page">
       <CameraCaptureStep
         activeModality={activeModality}
         onSelectModality={onSelectModality}
